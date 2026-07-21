@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: kyc-backend
+
+# --- Configuration métier KYC / walt.id ---
+kyc:
+  # URLs des 3 services walt.id (docker-compose de kyc-offline-prodigy)
+  waltid:
+    wallet-base-url: http://localhost:7001
+    issuer-base-url: http://localhost:7004
+    verifier-base-url: http://localhost:7003
+    wallet-email: agence@test.local
+    wallet-password: Test1234!
+    credential-configuration-id: IdentityCredential_jwt_vc_json
+    credential-type: IdentityCredential
+    # Si false, l'enrôlement fonctionne en mode dégradé (simulateur local)
+    # quand walt.id est injoignable, au lieu de renvoyer une 502.
+    enabled: true
+
+  # Dossier où sont persistés le registre, les credentials émis et les clés
+  # d'émetteur mises en cache (équivalent du dossier state/ des scripts Python)
+  storage:
+    data-dir: ./data
+
+# CORS : origine autorisée pour le dev server Vite (voir vite.config.js)
+cors:
+  allowed-origins: http://localhost:5173
+
+logging:
+  level:
+    mg.kyc.backend: INFO
